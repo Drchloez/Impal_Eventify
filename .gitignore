@@ -1,0 +1,4 @@
+build/
+dist/
+nbproject/private/
+mysql-connector-j-9.7.0/

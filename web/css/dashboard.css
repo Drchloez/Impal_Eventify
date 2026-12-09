@@ -1,0 +1,271 @@
+/* ===== Dashboard / Jelajahi Event ===== */
+
+/* HERO */
+.dash-hero {
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, .25) 0, transparent 40%),
+        linear-gradient(120deg, #ff6fa3 0%, #ff4d8b 55%, #e83a78 100%);
+    color: #fff;
+}
+.dash-hero-inner {
+    max-width: var(--ev-container);
+    margin: 0 auto;
+    padding: 34px var(--ev-gutter) 38px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 460px);
+    gap: 40px;
+    align-items: center;
+}
+.dash-hero-inner.no-feature { grid-template-columns: 1fr; }
+.dash-greet { margin: 0 0 6px; font-weight: 600; opacity: .9; }
+.dash-title { font-size: 36px; font-weight: 800; letter-spacing: -0.6px; margin: 0 0 8px; }
+.dash-sub { margin: 0 0 22px; opacity: .9; max-width: 600px; }
+
+/* Statistik kecil di bawah search */
+.dash-stats { display: flex; gap: 28px; margin-top: 22px; flex-wrap: wrap; }
+.dash-stats div { display: flex; flex-direction: column; line-height: 1.15; }
+.dash-stats strong { font-size: 24px; font-weight: 800; }
+.dash-stats span { font-size: 13px; opacity: .85; }
+
+/* Sorotan event terdekat */
+.dash-feature {
+    display: block;
+    background: #fff;
+    color: var(--ev-ink);
+    border-radius: 20px;
+    overflow: hidden;
+    text-decoration: none;
+    box-shadow: 0 18px 40px rgba(120, 20, 60, .28);
+    transition: transform .2s;
+}
+.dash-feature:hover { transform: translateY(-3px); color: var(--ev-ink); }
+.dash-feature-img { position: relative; height: 150px; }
+.dash-feature-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dash-feature-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--ev-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+}
+.dash-feature-body { padding: 14px 18px 16px; }
+.dash-feature-title { font-size: 17px; font-weight: 800; margin: 0 0 6px; line-height: 1.3; }
+.dash-feature-meta { font-size: 13px; color: var(--ev-ink-soft); margin: 0 0 3px; }
+.dash-feature-meta i { color: var(--ev-primary); margin-right: 4px; }
+.dash-feature-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.dash-feature-foot small { display: block; font-size: 11.5px; color: var(--ev-muted); }
+.dash-feature-foot .ev-price { font-size: 17px; }
+
+@media (max-width: 900px) {
+    .dash-hero-inner { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.dash-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 6px 6px 20px;
+    max-width: 620px;
+    box-shadow: 0 12px 30px rgba(120, 20, 60, .22);
+}
+.dash-search i { color: var(--ev-muted); font-size: 18px; }
+.dash-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    color: var(--ev-ink);
+    background: transparent;
+    min-width: 0;
+    height: 42px;
+}
+
+/* CHIPS */
+.dash-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: -4px 0 18px;
+}
+.dash-chip {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1.5px solid var(--ev-border);
+    color: var(--ev-ink-soft);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: .15s;
+}
+.dash-chip:hover { border-color: var(--ev-primary); color: var(--ev-primary); }
+.dash-chip.active { background: var(--ev-primary); border-color: var(--ev-primary); color: #fff; }
+
+/* FILTER BAR: kategori kiri, kota kanan, satu baris */
+.dash-filterbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px 28px;
+    flex-wrap: wrap;
+    background: #fff;
+    border: 1px solid var(--ev-border);
+    border-radius: var(--ev-radius);
+    box-shadow: var(--ev-shadow);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+}
+.dash-filter-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dash-filter-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ev-muted);
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin-right: 4px;
+}
+.dash-filter-label i { color: var(--ev-primary); }
+.dash-filterbar .dash-chip { padding: 6px 14px; font-size: 13.5px; }
+
+.dash-result-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--ev-ink-soft);
+    font-size: 14.5px;
+    margin-bottom: 14px;
+}
+
+/* GRID */
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+    gap: 22px;
+}
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--ev-border);
+    border-radius: var(--ev-radius);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--ev-shadow);
+    transition: transform .2s, box-shadow .2s;
+}
+.event-card:hover { transform: translateY(-4px); box-shadow: var(--ev-shadow-hover); color: inherit; }
+.event-card:hover .event-card-cta { color: var(--ev-primary-dark); gap: 8px; }
+
+.event-card-img { position: relative; height: 170px; flex-shrink: 0; background: var(--ev-primary-soft); border-radius: var(--ev-radius) var(--ev-radius) 0 0; }
+.event-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.event-card-cat {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, .95);
+    color: var(--ev-primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+.event-card-date {
+    position: absolute;
+    right: 12px;
+    bottom: -18px;
+    width: 52px;
+    background: #fff;
+    border-radius: 12px;
+    text-align: center;
+    padding: 6px 0 5px;
+    box-shadow: 0 6px 16px rgba(43, 33, 64, .15);
+    line-height: 1.05;
+}
+.event-card-date .d { display: block; font-size: 19px; font-weight: 800; color: var(--ev-ink); }
+.event-card-date .m { display: block; font-size: 11.5px; font-weight: 700; color: var(--ev-primary); text-transform: uppercase; }
+
+.event-card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 18px 16px;
+}
+.event-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ev-ink);
+    margin: 0 60px 10px 0;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.event-card-meta {
+    display: flex;
+    gap: 7px;
+    font-size: 13.5px;
+    color: var(--ev-ink-soft);
+    margin: 0 0 5px;
+}
+.event-card-meta i { color: var(--ev-primary); }
+
+.event-card-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px dashed var(--ev-border);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+.event-card-foot .from { display: block; font-size: 12px; color: var(--ev-muted); }
+.event-card-foot .ev-price { font-size: 17px; }
+.event-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ev-primary);
+    transition: gap .15s, color .15s;
+}
+
+.dash-empty-inline { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
+
+/* SECTION HEAD */
+.dash-section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.dash-section-head h2 { font-size: 20px; font-weight: 800; margin: 0; color: var(--ev-ink); }
+
+/* EVENT YANG SUDAH LEWAT */
+.event-card-ended {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(43, 33, 64, .85);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+}
+.event-card.is-past .event-card-img img { filter: grayscale(.85) brightness(.9); }
+.event-card.is-past .event-card-title,
+.event-card.is-past .ev-price { color: var(--ev-muted); }
+.event-card.is-past .event-card-date .m,
+.event-card.is-past .event-card-cta { color: var(--ev-muted); }
+.event-card.is-past:hover { transform: none; box-shadow: var(--ev-shadow); }
+
+@media (max-width: 640px) {
+    .dash-title { font-size: 25px; }
+    .dash-hero-inner { padding: 28px 16px 34px; }
+    .dash-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+    .dash-chip { white-space: nowrap; }
+}

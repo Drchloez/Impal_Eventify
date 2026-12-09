@@ -1,0 +1,129 @@
+/* ===== Admin: Kelola Event (tampilan data / tabel) ===== */
+
+.adm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+/* Ringkasan angka */
+.adm-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+.adm-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1.5px solid var(--ev-border);
+    border-radius: var(--ev-radius-sm);
+    color: var(--ev-ink);
+    text-decoration: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+a.adm-stat:hover { border-color: #ffc2d7; color: var(--ev-ink); box-shadow: var(--ev-shadow); }
+.adm-stat.active { border-color: var(--ev-primary); box-shadow: 0 0 0 3px var(--ev-primary-soft); }
+.adm-stat strong { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; }
+.adm-stat small { color: var(--ev-muted); font-size: 13px; }
+.adm-stat-icon {
+    width: 42px; height: 42px; flex: none;
+    border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 19px;
+    background: var(--ev-primary-soft); color: var(--ev-primary-dark);
+}
+.adm-stat-icon.ok { background: var(--ev-success-soft); color: var(--ev-success); }
+.adm-stat-icon.muted { background: #f1f0f4; color: var(--ev-ink-soft); }
+
+/* Toolbar */
+.adm-toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+}
+.adm-toolbar .ev-select { width: auto; min-width: 170px; }
+.adm-search { position: relative; flex: 1; min-width: 240px; }
+.adm-search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ev-muted); }
+.adm-search .ev-input { padding-left: 40px; }
+
+/* Tabel */
+.adm-table-card { padding: 0; overflow: hidden; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.adm-table th {
+    background: var(--ev-primary-softer);
+    color: var(--ev-ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ev-border);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+}
+.adm-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--ev-border);
+    vertical-align: middle;
+    color: var(--ev-ink);
+}
+.adm-table tbody tr:hover td { background: #fffafc; }
+.adm-table tbody tr:last-child td { border-bottom: 0; }
+.adm-table tr.is-past td { color: var(--ev-muted); }
+.adm-title { font-weight: 700; color: var(--ev-ink); text-decoration: none; }
+.adm-title:hover { color: var(--ev-primary); }
+.adm-table tr.is-past .adm-title { color: var(--ev-ink-soft); }
+.adm-loc { max-width: 260px; }
+
+.adm-status {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px;
+}
+.adm-status.ok { background: var(--ev-success-soft); color: var(--ev-success); }
+.adm-status.soon { background: var(--ev-warning-soft); color: var(--ev-warning); }
+.adm-status.past { background: #f1f0f4; color: var(--ev-ink-soft); }
+
+.adm-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.icon-btn {
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1.5px solid var(--ev-border);
+    background: #fff;
+    color: var(--ev-ink-soft);
+    text-decoration: none;
+    cursor: pointer;
+    transition: .15s;
+}
+.icon-btn:hover { border-color: var(--ev-primary); color: var(--ev-primary); }
+.icon-btn.danger:hover { border-color: var(--ev-danger); background: var(--ev-danger); color: #fff; }
+
+.adm-empty { text-align: center; color: var(--ev-muted); padding: 48px 16px !important; }
+.adm-empty i { display: block; font-size: 30px; margin-bottom: 8px; color: #ffb3cd; }
+.adm-empty a { color: var(--ev-primary); font-weight: 600; }
+
+.adm-table-foot {
+    padding: 12px 16px;
+    border-top: 1px solid var(--ev-border);
+    font-size: 13px;
+    color: var(--ev-muted);
+    background: #fff;
+}
+
+@media (max-width: 900px) {
+    .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+    .adm-toolbar .ev-select { flex: 1; min-width: 0; }
+}

@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff0f6 0%, #ffd6e8 100%);
+    padding: 24px;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* ===== CONTAINER (SEMUA HALAMAN: LANDING, LOGIN, SIGN UP / REGISTER UKURAN SAMA BESAR) ===== */
+.container {
+    width: 820px !important;
+    max-width: 94% !important;
+    background: #ffffff !important;
+    border-radius: 32px !important;
+    padding: 50px 65px 45px 65px !important;
+    box-shadow: 0 18px 45px rgba(255, 95, 162, 0.16) !important;
+    margin: auto !important;
+    box-sizing: border-box !important;
+}
+
+/* ===== LANDING PAGE SPESIFIK ===== */
+.landing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.logo-img {
+    width: 620px;
+    max-width: 95%;
+    display: block;
+    margin: 10px auto 35px auto;
+}
+
+.enter-btn {
+    display: inline-block;
+    margin-top: 10px;
+    margin-left: 15px;
+    padding: 12px 44px;
+    background: #e94b90;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 15px rgba(233, 75, 144, 0.35);
+    transition: background 0.2s, transform 0.1s;
+}
+
+.enter-btn:hover {
+    background: #d83a7f;
+    transform: translateY(-2px);
+}
+
+/* ===== LOGO KECIL (LOGIN & REGISTER) ===== */
+.small-logo {
+    width: 240px;
+    display: block;
+}
+
+.top-logo {
+    margin-bottom: 22px;
+}
+
+/* ===== TITLE ===== */
+.title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #ff4d8b;
+    margin-bottom: 26px;
+    letter-spacing: -0.5px;
+}
+
+/* ===== FORM ===== */
+.form-group {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    height: 48px;
+    padding: 0 22px;
+    border: 1.5px solid transparent;
+    border-radius: 24px;
+    background: #f1f3f5;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #8c939d;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #ff4d8b;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(255, 77, 139, 0.15);
+}
+
+/* ===== PASSWORD WRAP & TOGGLE EYE ICON ===== */
+.password-wrap {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap input {
+    padding-right: 56px !important;
+}
+
+.btn-toggle-pw {
+    position: absolute;
+    right: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #94a3b8;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: color 0.2s ease, transform 0.1s ease;
+    outline: none;
+    z-index: 3;
+}
+
+.btn-toggle-pw:hover {
+    color: #ff4785;
+}
+
+.btn-toggle-pw:active {
+    transform: scale(0.9);
+}
+
+.btn-toggle-pw.active {
+    color: #ff4785;
+}
+
+/* State Invalid (Error) */
+input.is-invalid {
+    border: 1.5px solid #e74c5e !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* State Valid */
+input.is-valid {
+    border: 1.5px solid #2bb673 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+}
+
+/* ===== FIELD ERROR ===== */
+.field-error {
+    color: #e74c5e;
+    font-size: 11.5px;
+    line-height: 1.4;
+    margin-top: 5px;
+    margin-left: 16px;
+    margin-right: 16px;
+    display: none;
+}
+
+.field-error:not(:empty) {
+    display: block;
+}
+
+/* ===== PASSWORD RULES CHECKLIST (HORIZONTAL ROW) ===== */
+.pw-rules {
+    list-style: none !important;
+    list-style-type: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 18px !important;
+    margin: 8px 0 6px 16px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    color: #888888 !important;
+    white-space: nowrap !important;
+}
+
+.pw-rules li {
+    list-style: none !important;
+    list-style-type: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    color: #888888 !important;
+    font-size: 12px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transition: color 0.15s ease !important;
+}
+
+.pw-rules li .icon {
+    font-size: 14px !important;
+    line-height: 1 !important;
+    color: #888888;
+    display: inline-block !important;
+}
+
+.pw-rules li.ok,
+.pw-rules li.ok .icon,
+.pw-rules li.ok .label {
+    color: #2bb673 !important;
+    font-weight: 600 !important;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    width: 190px;
+    height: 46px;
+    margin: 26px auto 10px auto;
+    display: block;
+    padding: 0;
+    border: none;
+    border-radius: 25px;
+    background: #e94b90;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: #d83a7f;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* ===== FORM SUCCESS FEEDBACK ===== */
+.form-success {
+    color: #2bb673;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    margin: 10px auto 12px auto;
+    display: none;
+}
+
+/* ===== LINK ===== */
+.link {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.link a {
+    color: #ff4d8b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.link a:hover {
+    text-decoration: underline;
+}

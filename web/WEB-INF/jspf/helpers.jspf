@@ -1,0 +1,88 @@
+<%!
+    /* Helper tampilan bersama. Di-include secara statis oleh halaman JSP. */
+    private static final String[] EV_MONTHS = {"Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"};
+
+    /** "2025-08-15" -> "15 Agu 2025". Jika format tidak dikenali, kembalikan apa adanya. */
+    private static String fmtDate(String raw) {
+        if (raw == null || raw.length() < 10) return raw == null ? "-" : raw;
+        try {
+            int y = Integer.parseInt(raw.substring(0, 4));
+            int m = Integer.parseInt(raw.substring(5, 7));
+            int d = Integer.parseInt(raw.substring(8, 10));
+            return d + " " + EV_MONTHS[m - 1] + " " + y;
+        } catch (Exception e) {
+            return raw;
+        }
+    }
+
+    /** true jika tanggal event (YYYY-MM-DD) sudah lewat dari hari ini. */
+    private static boolean isPast(String raw) {
+        if (raw == null || raw.length() < 10) return false;
+        try {
+            return java.time.LocalDate.parse(raw.substring(0, 10)).isBefore(java.time.LocalDate.now());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** 150000 -> "Rp 150.000" */
+    private static String fmtRp(double v) {
+        return "Rp " + String.format(java.util.Locale.forLanguageTag("id-ID"), "%,.0f", v);
+    }
+
+    /** Escape karakter HTML sederhana untuk teks dari database. */
+    private static String esc(String s) {
+        if (s == null) return "";
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+                .replace("\"", "&quot;").replace("'", "&#39;");
+    }
+
+    /* ---------- Filter kota (dipakai dashboard peserta & admin) ---------- */
+    private static final String[]   CITY_NAMES = {"Bandung", "Jakarta", "Surabaya", "Yogyakarta"};
+    private static final String[][] CITY_KEYS  = {
+        {"bandung"},
+        {"jakarta"},
+        {"surabaya"},
+        {"yogyakarta", "jogja", "yogya", "sleman", "bantul"}
+    };
+
+    /** true jika lokasi event berada di kota yang dipilih (atau kota kosong). */
+    private static boolean inCity(model.Event ev, String city) {
+        if (city == null || city.isEmpty()) return true;
+        String loc = ev.location == null ? "" : ev.location.toLowerCase();
+        for (int i = 0; i < CITY_NAMES.length; i++) {
+            if (CITY_NAMES[i].equalsIgnoreCase(city)) {
+                for (String k : CITY_KEYS[i]) if (loc.contains(k)) return true;
+                return false;
+            }
+        }
+        return loc.contains(city.toLowerCase());
+    }
+
+    /** URL daftar (mis. /events atau /admin/events) dengan parameter yang tidak kosong saja. */
+    private static String listUrl(String base, String kw, String cat, String city) {
+        try {
+            StringBuilder sb = new StringBuilder(base);
+            String sep = "?";
+            if (kw != null && !kw.isEmpty())     { sb.append(sep).append("keyword=").append(java.net.URLEncoder.encode(kw, "UTF-8")); sep = "&amp;"; }
+            if (cat != null && !cat.isEmpty())   { sb.append(sep).append("category=").append(java.net.URLEncoder.encode(cat, "UTF-8")); sep = "&amp;"; }
+            if (city != null && !city.isEmpty()) { sb.append(sep).append("city=").append(java.net.URLEncoder.encode(city, "UTF-8")); }
+            return sb.toString();
+        } catch (Exception e) {
+            return base;
+        }
+    }
+
+    /** URL gambar event yang aman dipakai dari halaman mana pun (relatif -> absolut). */
+    private static String eventImg(String ctx, String url) {
+        if (url == null || url.trim().isEmpty()) return ctx + "/images/event1.jpg";
+        if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("/")) return url;
+        return ctx + "/" + url;
+    }
+
+    /** Huruf pertama nama untuk avatar. */
+    private static String initial(String name) {
+        if (name == null || name.trim().isEmpty()) return "?";
+        return name.trim().substring(0, 1).toUpperCase();
+    }
+%>
