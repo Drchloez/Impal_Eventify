@@ -1,7 +1,7 @@
 <div align="center">
   <img src="web/images/logo.png" alt="Eventify Logo" width="250">
 
-# Eventify
+# Eventify mantap josjis
 
 ### Event Management & Ticketing System
 
